@@ -1,4 +1,4 @@
-# Harbor-X
+# Harborxai
 
 **A safer home for intelligent systems.**
 
