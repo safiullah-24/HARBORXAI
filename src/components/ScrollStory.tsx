@@ -34,7 +34,7 @@ export function ScrollStory() {
 
           <div className="story-layout">
             <div className="story-copy">
-              {story.map((item, index) => (
+              {story.map((item) => (
                 <article className="story-step" data-story-step key={item.index} aria-label={'Principle ' + item.index}>
                   <span className="story-step__index">{item.index} <i /> {item.eyebrow}</span>
                   <h2>{item.title}</h2>
