@@ -1,28 +1,73 @@
-# HarborXAI marketing experience
+# Harborxai
 
-A React, TypeScript and Vite marketing experience for Harbor, a work-in-progress self-hosted AI infrastructure and security control platform.
+**A safer home for intelligent systems.**
 
-## Development
+Harbor is a self-hosted AI infrastructure and security control platform. It gives
+operators one place to deploy models, supervise agents, run isolated sandboxes,
+and review security events, instead of juggling separate CLI tools and dashboards.
 
-- Node.js 24 (see \`.nvmrc\`)
-- npm
+Its web interface, **Harbor Control**, talks only to a FastAPI backend. The browser
+never touches the Docker socket, tunnel credentials, or model-runtime secrets.
+Every privileged action is authenticated, authorized, validated, executed through
+a scoped adapter, and written to an audit log.
 
-\`\`\`bash
+## Features
+
+- **Overview**: KPIs, system topology, request and latency telemetry, activity feed
+- **Infrastructure**: server health, Cloudflare Tunnel status and tests
+- **Model Management**: deploy, start, stop and inspect models (Ollama / vLLM adapters)
+- **Agent Management**: sessions, per-agent tool permissions, execution traces
+- **Sandboxes**: Docker isolation with resource limits, logs, emergency lock
+- **Security Center**: policy events, incident timeline, containment actions
+- **Analytics**: request, latency and resource history
+- **Audit Logs**: searchable, filterable, exportable (CSV/JSON)
+- **API & Access**: roles, permission matrix, API key lifecycle
+- **Settings**: validated platform configuration
+
+## Architecture
+
+Browser (React + TypeScript) → Cloudflare Tunnel (optional) → FastAPI control plane
+(`/api/v1`) → adapters for PostgreSQL, Docker Engine, model runtimes, and Prometheus.
+
+## Tech stack
+
+React, TypeScript, Base UI, FastAPI, Python, PostgreSQL, Docker, Cloudflare Tunnel,
+Ollama / vLLM, Prometheus
+
+## Project status
+
+Final Year Project, BS Computer Science, University of South Asia.
+Work in progress. Parts of the UI currently run on deterministic mock data and are
+labelled DEMO DATA. Features are only listed as complete once backed by a live
+adapter and tests.
+
+## Security notes
+
+Harbor uses NIST Zero Trust and OWASP guidance as design references. It does not
+claim formal compliance. Docker isolation does not equal VM-level isolation, and
+Cloudflare Tunnel does not replace application-level authorization.
+
+## Marketing site development
+
+The marketing experience is built with React, TypeScript and Vite.
+
+```bash
 npm install
 npm run dev
 npm run typecheck
 npm run build
 npm run preview
-\`\`\`
+```
 
-## Motion
+The marketing site uses GSAP, ScrollTrigger and `@gsap/react` for its cinematic
+entrance, pointer-responsive hero composition, scroll-linked transitions and
+pinned desktop narrative. The pinned story falls back to a stacked mobile layout.
+Animations respect `prefers-reduced-motion`.
 
-The marketing experience uses GSAP, ScrollTrigger and \`@gsap/react\` for the cinematic entrance, scroll-linked hero movement, pinned desktop narrative, architecture route and pointer-responsive hero composition.
+The hero dashboard, architecture diagrams and security request flow are design
+previews. They do not connect to a live Harbor backend or represent live telemetry
+or active enforcement. Planned integrations are not described as live.
 
-The pinned narrative falls back to a stacked layout on smaller screens. All motion respects \`prefers-reduced-motion\`.
+## License
 
-## Product accuracy
-
-This site includes illustrative product UI and conceptual diagrams. It does not connect to Harbor's backend or represent live telemetry, active enforcement, production readiness, or security certification. Planned integrations are not described as live.
-
-The architecture narrative reflects the intended trust boundary: the browser requests operations, while the FastAPI backend authenticates, authorizes and validates requests before using scoped adapters. Docker container isolation is not described as equivalent to VM isolation.
+TBD
