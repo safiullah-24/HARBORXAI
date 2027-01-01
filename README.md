@@ -1,52 +1,28 @@
-# Harborxai
+# HarborXAI marketing experience
 
-**A safer home for intelligent systems.**
+A React, TypeScript and Vite marketing experience for Harbor, a work-in-progress self-hosted AI infrastructure and security control platform.
 
-Harbor is a self-hosted AI infrastructure and security control platform. It gives
-operators one place to deploy models, supervise agents, run isolated sandboxes,
-and review security events, instead of juggling separate CLI tools and dashboards.
+## Development
 
-Its web interface, **Harbor Control**, talks only to a FastAPI backend. The browser
-never touches the Docker socket, tunnel credentials, or model-runtime secrets.
-Every privileged action is authenticated, authorized, validated, executed through
-a scoped adapter, and written to an audit log.
+- Node.js 24 (see \`.nvmrc\`)
+- npm
 
-## Features
+\`\`\`bash
+npm install
+npm run dev
+npm run typecheck
+npm run build
+npm run preview
+\`\`\`
 
-- **Overview**: KPIs, system topology, request and latency telemetry, activity feed
-- **Infrastructure**: server health, Cloudflare Tunnel status and tests
-- **Model Management**: deploy, start, stop and inspect models (Ollama / vLLM adapters)
-- **Agent Management**: sessions, per-agent tool permissions, execution traces
-- **Sandboxes**: Docker isolation with resource limits, logs, emergency lock
-- **Security Center**: policy events, incident timeline, containment actions
-- **Analytics**: request, latency and resource history
-- **Audit Logs**: searchable, filterable, exportable (CSV/JSON)
-- **API & Access**: roles, permission matrix, API key lifecycle
-- **Settings**: validated platform configuration
+## Motion
 
-## Architecture
+The marketing experience uses GSAP, ScrollTrigger and \`@gsap/react\` for the cinematic entrance, scroll-linked hero movement, pinned desktop narrative, architecture route and pointer-responsive hero composition.
 
-Browser (React + TypeScript) → Cloudflare Tunnel (optional) → FastAPI control plane
-(`/api/v1`) → adapters for PostgreSQL, Docker Engine, model runtimes, and Prometheus.
+The pinned narrative falls back to a stacked layout on smaller screens. All motion respects \`prefers-reduced-motion\`.
 
-## Tech stack
+## Product accuracy
 
-React, TypeScript, Base UI, FastAPI, Python, PostgreSQL, Docker, Cloudflare Tunnel,
-Ollama / vLLM, Prometheus
+This site includes illustrative product UI and conceptual diagrams. It does not connect to Harbor's backend or represent live telemetry, active enforcement, production readiness, or security certification. Planned integrations are not described as live.
 
-## Project status
-
-Final Year Project, BS Computer Science, University of South Asia.
-Work in progress. Parts of the UI currently run on deterministic mock data and are
-labelled DEMO DATA. Features are only listed as complete once backed by a live
-adapter and tests.
-
-## Security notes
-
-Harbor uses NIST Zero Trust and OWASP guidance as design references. It does not
-claim formal compliance. Docker isolation does not equal VM-level isolation, and
-Cloudflare Tunnel does not replace application-level authorization.
-
-## License
-
-TBD
+The architecture narrative reflects the intended trust boundary: the browser requests operations, while the FastAPI backend authenticates, authorizes and validates requests before using scoped adapters. Docker container isolation is not described as equivalent to VM isolation.
